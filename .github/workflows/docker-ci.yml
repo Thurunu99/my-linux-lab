@@ -1,4 +1,4 @@
-name: Build Docker Image
+name: Build and Push Docker Image
 
 on:
   push:
@@ -11,5 +11,13 @@ jobs:
       - name: Get code from GitHub
         uses: actions/checkout@v4
 
-      - name: Build Docker image
-        run: docker build -t my-web:ci .
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/my-web:latest .
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/my-web:latest
