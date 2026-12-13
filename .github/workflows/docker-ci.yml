@@ -17,7 +17,10 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and push Docker image
+      - name: Build and push Docker image with version tag
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/my-web:latest .
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/my-web:latest
+          SHORT_SHA=${GITHUB_SHA::7}
+          IMAGE="${{ secrets.DOCKERHUB_USERNAME }}/my-web"
+          docker build -t "${IMAGE}:latest" -t "${IMAGE}:sha-${SHORT_SHA}" .
+          docker push "${IMAGE}:latest"
+          docker push "${IMAGE}:sha-${SHORT_SHA}"
