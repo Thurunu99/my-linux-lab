@@ -1,0 +1,15 @@
+services:
+  web:
+    image: thurunu1234/my-web:latest
+    container_name: my-site
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    image: hashicorp/http-echo:1.0
+    container_name: my-api
+    command: ["-listen=:5678", "-text=Hello from the API container!"]
+    restart: unless-stopped
